@@ -104,7 +104,9 @@ jobs:
         cd openwrt
         make defconfig
         mkdir -p configfile
-        cp "../${{ env.CONF_FILE2 }}" configfile/
+        if [ -e "${{ env.CONF_FILE2 }}" ]; then
+          cp "../${{ env.CONF_FILE2 }}" configfile/
+        fi
         cp .config configfile/test.config
 #-----------------------------------------------#
     - name: Upload firmware directory
