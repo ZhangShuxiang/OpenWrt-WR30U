@@ -3,15 +3,6 @@ name: Build Config test
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: 'Version'
-        required: true
-        default: '25.12.7'
-        type: choice
-        options:
-          - '25.12.7'
-          - '25.12.8'
-          - '25.12.9'
       devices:
         description: 'Devices'
         required: true
