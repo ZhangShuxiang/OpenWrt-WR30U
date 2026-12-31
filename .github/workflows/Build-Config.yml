@@ -6,11 +6,9 @@ on:
       version:
         description: 'Version'
         required: true
-        default: '25.12.6'
+        default: '25.12.7'
         type: choice
         options:
-          - '25.12.5'
-          - '25.12.6'
           - '25.12.7'
           - '25.12.8'
           - '25.12.9'
@@ -24,6 +22,7 @@ on:
           - 'hc5962'
           - 'neo2'
           - 'x64'
+          - 'xg040tf'
 #------------------#
 jobs:
   build:
@@ -71,6 +70,8 @@ jobs:
           sed -i 's|ucidef_set_interface_lan \"eth0\"|ucidef_set_interface_wan \"eth0\"|g' openwrt/target/linux/sunxi/base-files/etc/board.d/02_network
         elif [ "${{ inputs.devices }}" == "x64" ]; then
           echo "MK_TARGET=x86/64" >> $GITHUB_ENV
+        elif [ "${{ inputs.devices }}" == "xg040tf" ]; then
+          echo "MK_TARGET=airoha/an7581" >> $GITHUB_ENV
         fi
 #-----------------------------------------------#
     - name: Load custom configuration
